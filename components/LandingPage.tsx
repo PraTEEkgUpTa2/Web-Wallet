@@ -5,12 +5,18 @@ import { generateMnemonic } from "bip39";
 import { Shield } from "lucide-react";
 import { useState } from "react";
 import ShowModal from "./ShowModal";
+import { toast } from "sonner";
+import PasswordPage from "./PasswordPage";
+import Login from "./Login";
 
 const LandingPage = () => {
 
 
   const [showModal, setShowModal] = useState(false);
   const [mnemonicwords, setMnemonicWords] = useState<string[]>(Array(12).fill(""));
+  const [showPasswordPage, setShowPasswordPage] = useState(false);
+
+
 
   const handleCreateSeedPhrase = () => {
 
@@ -21,6 +27,12 @@ const LandingPage = () => {
     console.log("Create Seed Phrase clicked");
     // TODO: Implement seed phrase creation logic
   };
+
+  const handlePasswordSet = (encrypted: string) => {
+    localStorage.setItem("encryptedMnemonic", encrypted);
+    setShowPasswordPage(false);
+    toast.success("Wallet Unlocked! Redirecting to dashboard...")
+  }
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-6 py-16">
@@ -33,7 +45,9 @@ const LandingPage = () => {
         </div>
 
         {/* Content */}
-        <div className="space-y-6 text-center">
+        {!showPasswordPage && !showModal && (
+            <>
+            <div className="space-y-6 text-center">
           <h1 className="text-5xl md:text-6xl font-display font-bold tracking-tight text-foreground leading-tight">
             Web3 Wallet
           </h1>
@@ -58,8 +72,18 @@ const LandingPage = () => {
         <p className="text-center text-sm text-muted-foreground/60 font-medium">
           Your seed phrase is your key. Keep it safe.
         </p>
+        </>
+        )}
+        
 
-        {showModal && mnemonicwords && (<ShowModal mnemonic={mnemonicwords} onClose={() => setShowModal(false)} />)}
+        {showModal && mnemonicwords && (<ShowModal mnemonic={mnemonicwords} onClose={() => {setShowModal(false)
+        setShowPasswordPage(true)}
+        } />)}
+        
+        {showPasswordPage && (
+            <PasswordPage mnemonic={mnemonicwords} onPasswordSet={handlePasswordSet} />
+        )}
+        <Login />
       </div>
     </div>
   );

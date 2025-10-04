@@ -2,6 +2,8 @@
 
 import { Copy } from 'lucide-react';
 import React, {  useState } from 'react'
+import { Button } from './ui/button';
+import { toast } from 'sonner';
 
 interface ShowModalProps {
     mnemonic: string[];
@@ -15,6 +17,7 @@ const ShowModal = ({mnemonic,onClose}: ShowModalProps) => {
     const handleCopy = () => {
         navigator.clipboard.writeText(mnemonic.join(" "));
         setCopied(true);
+        toast.success("Mnemonic Copied Successfully!!")
 
     }
   return (
@@ -31,10 +34,10 @@ const ShowModal = ({mnemonic,onClose}: ShowModalProps) => {
             ))}
             <div className="text-sm md:text-base text-primary/50 flex w-full gap-2 items-center group-hover:text-primary/80 transition-all duration-300">
                 <Copy className="size-4" /> Click Anywhere To Copy
-              </div>
-               <p style={{ color: "red", fontSize: "0.9rem" }}>
-          ⚠️ Write this down! You will need it to recover your wallet.
-        </p>
+            </div>
+
+            <Button onClick={onClose}>Continue</Button>
+            
         </div>
     </div>
   )
