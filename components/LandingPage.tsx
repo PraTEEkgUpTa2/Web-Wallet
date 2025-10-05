@@ -29,7 +29,8 @@ const LandingPage = () => {
   };
 
   const handlePasswordSet = (encrypted: string) => {
-    localStorage.setItem("encryptedMnemonic", encrypted);
+    localStorage.setItem("encryptedMnemonicSeed", encrypted);
+    window.dispatchEvent(new Event("walletCreated"));
     setShowPasswordPage(false);
     toast.success("Wallet Unlocked! Redirecting to dashboard...")
   }
@@ -83,7 +84,7 @@ const LandingPage = () => {
         {showPasswordPage && (
             <PasswordPage mnemonic={mnemonicwords} onPasswordSet={handlePasswordSet} />
         )}
-        <Login />
+       
       </div>
     </div>
   );

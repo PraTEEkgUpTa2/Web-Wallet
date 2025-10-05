@@ -19,10 +19,17 @@ const PasswordPage = ({mnemonic,onPasswordSet} : PasswordPageProps) => {
             return;
         }
 
-        const encrypted = CryptoJS.AES.encrypt(mnemonic.join(" "), password).toString();
-
-        onPasswordSet(encrypted);
-        toast.success("Password set successfully");
+        try {
+            const encrypted = CryptoJS.AES.encrypt(mnemonic.join(" "), password).toString();
+            console.log(mnemonic.join(" "));
+    
+            onPasswordSet(encrypted);
+            console.log("hello");
+        } catch (error) {
+            toast.error("Passord failed to creating")
+        }
+        
+        
 
     }
   return (
