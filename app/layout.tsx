@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { WalletProvider } from "@/lib/WalletContext";
+import { Analytics } from "@vercel/analytics/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,6 +33,7 @@ export default function RootLayout({
         <WalletProvider>
         {children}
         <Toaster />
+        <Analytics />
         </WalletProvider>
       </body>
     </html>
