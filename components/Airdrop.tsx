@@ -29,7 +29,7 @@ const Airdrop = ({publicKey}: AirdropProps) => {
             await connection.requestAirdrop(publicKey.publicKey, amount*LAMPORTS_PER_SOL);
             // console.log(connection.confirmTransaction(rig,"finalized"));
             toast.success("Airdropped")
-        } catch (err: any) {
+        } catch (err) {
             console.error(err);
             toast.error("Airdrop failed. Check network or balance limits.");
         }

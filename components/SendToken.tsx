@@ -68,7 +68,7 @@ const Transfer = ({modal,selected, balance}: TransferProps) => {
     setIsProcessing(true);
 
     try {
-        let amount = data.amount;
+        const amount = data.amount;
         
         // Simulate transfer process
         const transaction = new Transaction().add(SystemProgram.transfer({
@@ -142,7 +142,7 @@ const Transfer = ({modal,selected, balance}: TransferProps) => {
             <CardHeader>
               <CardTitle>Transfer Details</CardTitle>
               <CardDescription>
-                Enter the recipient's public key and the amount you want to send
+                Enter the recipient public key and the amount you want to send
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -242,7 +242,7 @@ const Transfer = ({modal,selected, balance}: TransferProps) => {
           <Card className="border-amber-200 bg-amber-50/50 dark:border-amber-900 dark:bg-amber-950/20">
             <CardContent className="pt-6">
               <p className="text-sm text-amber-900 dark:text-amber-200">
-                <strong>Security Notice:</strong> Always verify the recipient's address before sending. 
+                <strong>Security Notice:</strong> Always verify the recipient address before sending. 
                 Transactions on the blockchain are irreversible.
               </p>
             </CardContent>
