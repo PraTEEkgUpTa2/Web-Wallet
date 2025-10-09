@@ -26,13 +26,27 @@ const Airdrop = ({publicKey}: AirdropProps) => {
             return;
         }
         try {
-            await connection.requestAirdrop(publicKey.publicKey, amount*LAMPORTS_PER_SOL);
-            // console.log(connection.confirmTransaction(rig,"finalized"));
-            toast.success("Airdropped")
-        } catch (err) {
-            console.error(err);
-            toast.error("Airdrop failed. Check network or balance limits.");
-        }
+    const signature = await connection.requestAirdrop(
+      publicKey.publicKey,
+      amount * LAMPORTS_PER_SOL
+    );
+
+    await connection.confirmTransaction(signature, "confirmed");
+    toast.success("✅ Airdrop successful!");
+  } catch (err: any) {
+    console.error("Airdrop Error:", err);
+
+    // If the RPC returns a rate-limit error
+    if (err.message?.includes("429") || err.toString().includes("429")) {
+      toast.error("⚠️ Too many airdrop requests. Try again in a few minutes.");
+    } 
+    else if (err.message?.includes("TransactionExpiredTimeoutError")) {
+      toast.error("Transaction took too long. Try again later.");
+    } 
+    else {
+      toast.error("Airdrop failed. Check network or balance limits.");
+    }
+  }
     }
 
   return (
