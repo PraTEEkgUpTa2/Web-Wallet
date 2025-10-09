@@ -30,7 +30,7 @@ const AppSidebar = ({selected, setSelected}: AppSidebarProps) => {
           <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center">
             <Shield className="w-4 h-4 text-background" />
           </div>
-          <span className="font-display font-semibold text-lg">Web3 Wallet</span>
+          <span className="font-display font-semibold text-lg">Solfinity Wallet</span>
         </div>
       </SidebarHeader>
 

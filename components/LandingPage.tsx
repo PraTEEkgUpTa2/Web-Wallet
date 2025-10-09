@@ -50,7 +50,7 @@ const LandingPage = () => {
             <>
             <div className="space-y-6 text-center">
           <h1 className="text-5xl md:text-6xl font-display font-bold tracking-tight text-foreground leading-tight">
-            Web3 Wallet
+            Solfinity Wallet
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-md mx-auto font-medium leading-relaxed">
             Secure and self-custodial. Take control of your digital assets.
