@@ -33,20 +33,20 @@ const Airdrop = ({publicKey}: AirdropProps) => {
 
     await connection.confirmTransaction(signature, "confirmed");
     toast.success("✅ Airdrop successful!");
-  } catch (err: any) {
-    console.error("Airdrop Error:", err);
+  } catch (error: unknown) {
+  console.error("Airdrop Error:", error);
 
-    // If the RPC returns a rate-limit error
-    if (err.message?.includes("429") || err.toString().includes("429")) {
-      toast.error("⚠️ Too many airdrop requests. Try again in a few minutes.");
-    } 
-    else if (err.message?.includes("TransactionExpiredTimeoutError")) {
-      toast.error("Transaction took too long. Try again later.");
-    } 
-    else {
-      toast.error("Airdrop failed. Check network or balance limits.");
-    }
+  // Convert safely
+  const errMsg = error instanceof Error ? error.message : String(error);
+
+  if (errMsg.includes("429")) {
+    toast.error("⚠️ Too many airdrop requests. Try again in a few minutes.");
+  } else if (errMsg.includes("TransactionExpiredTimeoutError")) {
+    toast.error("Transaction took too long. Try again later.");
+  } else {
+    toast.error("Airdrop failed. Check network or balance limits.");
   }
+}
     }
 
   return (
