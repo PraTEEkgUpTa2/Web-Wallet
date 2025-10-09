@@ -17,7 +17,7 @@ interface WalletContextType {
 
 const WalletContext = createContext<WalletContextType|undefined>(undefined);
 
-export const WalletProvider = ({children}: {children: ReactNode}) => {
+export const WalletKeyProvider = ({children}: {children: ReactNode}) => {
     const [accounts,setAccounts] = useState<Keypair[]>([]);
     const [secretKeys, setSecretKeys] = useState<string[]>([]);
     const [decryptedSeed, setDecryptedSeed] = useState<Buffer>();
@@ -74,7 +74,7 @@ export const WalletProvider = ({children}: {children: ReactNode}) => {
 }
 
 
-export const useWallet = () =>{
+export const useWalletKey = () =>{
     const context = useContext(WalletContext);
     if (!context) {
     throw new Error("useWallet must be used within a WalletProvider");

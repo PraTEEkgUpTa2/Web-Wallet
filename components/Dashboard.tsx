@@ -6,14 +6,19 @@ import AppSidebar  from "@/components/AppSidebar";
 import { AccountBalance } from "@/components/AccountBalance";
 import { AccountKeys } from "@/components/AccountKeys";
 import { QuickActions } from "@/components/QuickActions";
+import Transfer from "./SendToken";
+import Receive from "./Receive";
 
 const Dashboard = () => {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
+  const [showModal, setShowModal] = useState<boolean>(false);
+  const [receiveModal, setReceiveModal] = useState<boolean>(false);
+  const [balance, setBalance] = useState<number>(0);
 
   return (
     <SidebarProvider>
-    
-      <div className="min-h-screen flex w-full">
+      {!showModal && !receiveModal && (
+    <div className="min-h-screen flex w-full">
         <AppSidebar 
           selected={selectedIndex}
           setSelected={setSelectedIndex}
@@ -30,16 +35,16 @@ const Dashboard = () => {
                 Manage your digital assets and keys
               </p>
             </div>
-
-            {/* Content Grid */}
+            
+          
             <div className="grid gap-8 md:grid-cols-2">
-              {/* Left column */}
+             
               <div className="space-y-6">
-                <AccountBalance />
-                <QuickActions />
+                <AccountBalance selected={selectedIndex} onBalanceChange={setBalance} />
+                <QuickActions modal={setShowModal} receiveModal={setReceiveModal} />
               </div>
 
-              {/* Right column */}
+          
               <div>
                 <AccountKeys selected={selectedIndex} />
               </div>
@@ -47,7 +52,11 @@ const Dashboard = () => {
           </div>
         </main>
         </SidebarInset>
-      </div>
+      </div>)}
+
+      {showModal && !receiveModal && <Transfer modal={setShowModal} selected={selectedIndex} balance={balance} />}
+      {receiveModal && <Receive modal={setReceiveModal} selected={selectedIndex} />}
+      
      </SidebarProvider>
   );
 };

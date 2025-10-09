@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import CryptoJS from 'crypto-js';
-import { useWallet } from '@/lib/WalletContext';
+import { useWalletKey } from '@/lib/WalletContext';
 import { toast } from 'sonner';
 import { Input } from './ui/input';
 import { mnemonicToSeedSync } from 'bip39';
@@ -10,7 +10,7 @@ import { mnemonicToSeedSync } from 'bip39';
 const Login = () => {
 
     const [password,setPassword] = useState("");
-    const { setWalletConnected, setDecryptedSeed, addAccount, accounts } = useWallet();
+    const { setWalletConnected, setDecryptedSeed, addAccount, accounts } = useWalletKey();
 
     const handleUnlock = () => {
       const encrypted = localStorage.getItem("encryptedMnemonicSeed")
@@ -28,7 +28,11 @@ const Login = () => {
 
         setDecryptedSeed(seedBuffer);
 
-        addAccount();
+
+        if(accounts.length === 0){
+          addAccount();
+        }
+        
 
         setWalletConnected(true);
       } catch (error) {

@@ -1,9 +1,12 @@
+
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
-import { WalletProvider } from "@/lib/WalletContext";
+import { WalletKeyProvider } from "@/lib/WalletContext";
 import { Analytics } from "@vercel/analytics/next";
+import { WalletProviders } from "@/lib/WalletProviders";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,15 +29,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <WalletProvider>
+        <WalletProviders>
+        <WalletKeyProvider>
         {children}
         <Toaster />
         <Analytics />
-        </WalletProvider>
+        </WalletKeyProvider>
+        </WalletProviders>
       </body>
     </html>
   );

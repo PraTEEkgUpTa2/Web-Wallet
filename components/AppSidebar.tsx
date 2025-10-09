@@ -12,7 +12,7 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { useWallet } from "@/lib/WalletContext";
+import { useWalletKey } from "@/lib/WalletContext";
 
 interface AppSidebarProps{
     selected: number,
@@ -21,7 +21,7 @@ interface AppSidebarProps{
 
 const AppSidebar = ({selected, setSelected}: AppSidebarProps) => {
 
-    const { accounts, addAccount } = useWallet();
+    const { accounts, addAccount } = useWalletKey();
     
   return (
     <Sidebar className="border-r">

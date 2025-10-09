@@ -3,7 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Copy, Eye, EyeOff, Key } from "lucide-react";
 import { useState } from "react";
 import {toast} from 'sonner';
-import { useWallet } from "@/lib/WalletContext";
+import { useWalletKey } from "@/lib/WalletContext";
+import { Keypair } from "@solana/web3.js";
+import Airdrop from "./Airdrop";
+import { ConnectionProvider } from "@solana/wallet-adapter-react";
 
 interface AccountKeysProps{
     selected: number
@@ -12,15 +15,12 @@ interface AccountKeysProps{
 export function AccountKeys({selected}: AccountKeysProps) {
   const [showPrivateKey, setShowPrivateKey] = useState(false);
   const [showSeedPhrase, setShowSeedPhrase] = useState(false);
-  const {accounts, secretKeys} = useWallet();
+  const {accounts, secretKeys} = useWalletKey();
 
   const account = accounts[selected];
+  
   const secretKey = secretKeys[selected];
 
-  
-  
-
-  
   const privateKey = "••••••••••••••••••••••••••••••••";
   const seedPhrase = "•••• •••• •••• •••• •••• •••• •••• •••• •••• •••• •••• ••••";
 
@@ -84,6 +84,9 @@ export function AccountKeys({selected}: AccountKeysProps) {
           </div>
         </CardContent>
       </Card>
+      
+      <Airdrop publicKey={account} />
+      
 
       {/* <Card>
         <CardHeader>
